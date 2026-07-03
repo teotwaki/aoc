@@ -80,6 +80,7 @@ an ILP solver.
 | 14  | Parabolic Reflector Dish        | 37.2 us   | 36.229 ms  | [problem](https://adventofcode.com/2023/day/14) / [solution](2023/14/src/lib.rs) |
 | 15  | Lens Library                    | 56.3 us   | 214.0 us   | [problem](https://adventofcode.com/2023/day/15) / [solution](2023/15/src/lib.rs) |
 | 16  | The Floor Will Be Lava          | 303.7 us  | 25.469 ms  | [problem](https://adventofcode.com/2023/day/16) / [solution](2023/16/src/lib.rs) |
+| 17  | Clumsy Crucible                 | 54.541ms  | 137.85 ms  | [problem](https://adventofcode.com/2023/day/17) / [solution](2023/17/src/lib.rs) |
 
 ## 2022
 

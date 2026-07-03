@@ -59,4 +59,16 @@ impl Direction {
 
         self == &Up || self == &Down
     }
+
+    #[must_use]
+    pub fn opposite(&self) -> Self {
+        use Direction::*;
+
+        match self {
+            Left => Right,
+            Right => Left,
+            Up => Down,
+            Down => Up,
+        }
+    }
 }

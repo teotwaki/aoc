@@ -11,7 +11,7 @@ pub struct Coordinates<T> {
 
 impl<T> Coordinates<T> {
     #[inline]
-    pub fn new(x: T, y: T) -> Self {
+    pub const fn new(x: T, y: T) -> Self {
         Self { x, y }
     }
 }
