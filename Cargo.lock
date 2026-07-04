@@ -155,6 +155,7 @@ dependencies = [
  "y2023-d15",
  "y2023-d16",
  "y2023-d17",
+ "y2023-d18",
  "y2023-d2",
  "y2023-d3",
  "y2023-d4",
@@ -1486,6 +1487,13 @@ version = "0.1.0"
 dependencies = [
  "common",
  "rustc-hash",
+]
+
+[[package]]
+name = "y2023-d18"
+version = "0.1.0"
+dependencies = [
+ "common",
 ]
 
 [[package]]

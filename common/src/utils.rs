@@ -1,5 +1,7 @@
+use crate::Coordinates;
 use memoize::memoize;
-use std::iter::successors;
+use num_traits::{Signed, ToPrimitive};
+use std::iter::{Sum, successors};
 
 pub fn number_length(n: u64) -> usize {
     (n as f64).log10().floor() as usize + 1
@@ -57,6 +59,34 @@ pub fn factors(n: u64) -> Vec<u64> {
     factors.dedup();
 
     factors
+}
+
+// Shoelace formula, aka Gauss' area formula
+pub fn area<T>(points: &[Coordinates<T>]) -> usize
+where
+    T: Signed + ToPrimitive + Copy + Sum,
+{
+    (points
+        .windows(2)
+        .map(|w| w[0].x() * w[1].y() - w[1].x() * w[0].y())
+        .sum::<T>()
+        .abs()
+        / (T::one() + T::one()))
+    .to_usize()
+    .unwrap()
+}
+
+// Pick's theorem (interior lattice points)
+pub fn pick_area<T>(path: &[Coordinates<T>]) -> usize
+where
+    T: Signed + ToPrimitive + Copy + Sum,
+{
+    let perimeter: T = path
+        .windows(2)
+        .map(|w| (w[1].x() - w[0].x()).abs() + (w[1].y() - w[0].y()).abs())
+        .sum();
+
+    area(path) + perimeter.to_usize().unwrap() / 2 + 1
 }
 
 #[cfg(test)]

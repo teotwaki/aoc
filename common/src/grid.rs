@@ -478,6 +478,20 @@ where
 
         paths
     }
+
+    pub fn flood(&mut self, start: Coordinates<T>) {
+        let mut plain = FxHashSet::default();
+
+        let mut q = VecDeque::from(vec![start]);
+
+        while let Some(pos) = q.pop_front() {
+            self.mark(pos);
+
+            q.extend(pos.neighbors().into_iter().filter(|&pos| {
+                self.within_bounds(pos) && !self.contains(&pos) && plain.insert(pos)
+            }));
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default)]
