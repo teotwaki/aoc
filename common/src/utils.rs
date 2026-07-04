@@ -62,18 +62,25 @@ pub fn factors(n: u64) -> Vec<u64> {
 }
 
 // Shoelace formula, aka Gauss' area formula
-pub fn area<T>(points: &[Coordinates<T>]) -> usize
+pub fn area<T>(points: &[Coordinates<T>]) -> T
 where
     T: Signed + ToPrimitive + Copy + Sum,
 {
-    (points
+    points
         .windows(2)
         .map(|w| w[0].x() * w[1].y() - w[1].x() * w[0].y())
         .sum::<T>()
         .abs()
-        / (T::one() + T::one()))
-    .to_usize()
-    .unwrap()
+        / (T::one() + T::one())
+}
+
+pub fn perimeter<T>(path: &[Coordinates<T>]) -> T
+where
+    T: Signed + Copy + Sum,
+{
+    path.windows(2)
+        .map(|w| (w[1].x() - w[0].x()).abs() + (w[1].y() - w[0].y()).abs())
+        .sum()
 }
 
 // Pick's theorem (interior lattice points)
@@ -81,12 +88,14 @@ pub fn pick_area<T>(path: &[Coordinates<T>]) -> usize
 where
     T: Signed + ToPrimitive + Copy + Sum,
 {
-    let perimeter: T = path
-        .windows(2)
-        .map(|w| (w[1].x() - w[0].x()).abs() + (w[1].y() - w[0].y()).abs())
-        .sum();
+    area(path).to_usize().unwrap() + perimeter(path).to_usize().unwrap() / 2 + 1
+}
 
-    area(path) + perimeter.to_usize().unwrap() / 2 + 1
+pub fn interior_area<T>(path: &[Coordinates<T>]) -> usize
+where
+    T: Signed + ToPrimitive + Copy + Sum,
+{
+    area(path).to_usize().unwrap() - perimeter(path).to_usize().unwrap() / 2 + 1
 }
 
 #[cfg(test)]

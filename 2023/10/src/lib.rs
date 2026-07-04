@@ -1,4 +1,4 @@
-use common::Answer;
+use common::{Answer, Coordinates, utils::interior_area};
 use std::fmt::{self, Display, Formatter};
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
@@ -202,19 +202,10 @@ pub fn step1(s: &str) -> Answer {
 }
 
 pub fn step2(s: &str) -> Answer {
-    let path = get_path(s);
+    let path: Vec<Coordinates<i32>> = get_path(s)
+        .into_iter()
+        .map(|(x, y)| (x, y).into())
+        .collect();
 
-    let area = path
-        .windows(2)
-        .map(|w| {
-            let (x1, y1) = w[0];
-            let (x2, y2) = w[1];
-
-            (x1 * y2) as i32 - (x2 * y1) as i32
-        })
-        .sum::<i32>()
-        .abs()
-        / 2;
-
-    (area + 1 - (path.len() / 2) as i32).into()
+    interior_area(&path).into()
 }
