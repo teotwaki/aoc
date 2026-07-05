@@ -82,6 +82,7 @@ an ILP solver.
 | 16  | The Floor Will Be Lava          | 303.7 us  | 25.469 ms  | [problem](https://adventofcode.com/2023/day/16) / [solution](2023/16/src/lib.rs) |
 | 17  | Clumsy Crucible                 | 54.541 ms | 137.85 ms  | [problem](https://adventofcode.com/2023/day/17) / [solution](2023/17/src/lib.rs) |
 | 18  | Lavaduct Lagoon                 | 36.8 us   | 40.1 us    | [problem](https://adventofcode.com/2023/day/18) / [solution](2023/18/src/lib.rs) |
+| 19  | Aplenty                         | 142.1 us  | 130.0 us   | [problem](https://adventofcode.com/2023/day/19) / [solution](2023/19/src/lib.rs) |
 
 ## 2022
 
