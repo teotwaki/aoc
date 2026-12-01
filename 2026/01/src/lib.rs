@@ -1,7 +1,8 @@
 use common::Answer;
-use std::collections::HashMap;
+use std::{cmp::Ordering, collections::HashMap};
 
 type IntType = u32;
+type F = fn(&(IntType, usize), &(IntType, usize)) -> Ordering;
 
 fn parse(s: &str) -> Vec<(IntType, usize)> {
     let mut hash: HashMap<IntType, usize> = HashMap::new();
@@ -14,15 +15,15 @@ fn parse(s: &str) -> Vec<(IntType, usize)> {
     hash.into_iter().collect()
 }
 
-fn calculate(s: &str, f: fn(&(IntType, usize), &(IntType, usize)) -> std::cmp::Ordering) -> Answer {
+fn calculate(s: &str, f: F) -> Answer {
     let mut counts = parse(s);
 
     counts.sort_by(f);
 
     counts
-        .iter()
+        .into_iter()
         .take(3)
-        .map(|(k, _)| *k)
+        .map(|(k, _)| k)
         .product::<IntType>()
         .into()
 }
