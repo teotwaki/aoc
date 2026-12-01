@@ -202,6 +202,7 @@ dependencies = [
  "y2025-d7",
  "y2025-d8",
  "y2025-d9",
+ "y2026-d1",
 ]
 
 [[package]]
@@ -1869,6 +1870,14 @@ version = "0.1.0"
 dependencies = [
  "common",
  "itertools 0.15.0",
+]
+
+[[package]]
+name = "y2026-d1"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "parameterized",
 ]
 
 [[package]]

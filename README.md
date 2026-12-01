@@ -8,6 +8,12 @@ benchmarking solution built into the workbench. Each solution is run for 1 secon
 and then the solution is run for 10 seconds and timings are recorded. The tables below indicate
 the average performance during that run.
 
+## 2026
+
+| Day | Title      | Step 1  | Step 2  | Links                                                                            |
+|-----|------------|---------|---------|----------------------------------------------------------------------------------|
+| 1   | Dusty Shed | 89.7 us | 89.9 us | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
+
 ## 2025
 
 | Day | Title               | Step 1    | Step 2     | Links                                                                            |
