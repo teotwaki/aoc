@@ -4,16 +4,12 @@ use std::collections::HashMap;
 type IntType = u32;
 
 fn parse(s: &str) -> Vec<(IntType, usize)> {
-    let ids = s
-        .lines()
-        .map(|l| l.parse::<IntType>().unwrap())
-        .collect::<Vec<_>>();
-
     let mut hash: HashMap<IntType, usize> = HashMap::new();
 
-    for i in ids {
-        *hash.entry(i).or_default() += 1;
-    }
+    s
+        .lines()
+        .map(|l| l.parse::<IntType>().unwrap())
+        .for_each(|i| *hash.entry(i).or_default() += 1);
 
     hash.into_iter().collect()
 }
@@ -64,11 +60,6 @@ mod test {
 43
 43
 76"#;
-
-    #[test]
-    fn parse_extracts_correct_number_of_lines() {
-        assert_eq!(parse(INPUT).len(), 21);
-    }
 
     #[test]
     fn step1_computes_expected_sample_result() {

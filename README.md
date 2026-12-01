@@ -12,7 +12,7 @@ the average performance during that run.
 
 | Day | Title      | Step 1  | Step 2  | Links                                                                            |
 |-----|------------|---------|---------|----------------------------------------------------------------------------------|
-| 1   | Dusty Shed | 89.7 us | 89.9 us | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
+| 1   | Dusty Shed | 60.1 us | 60.1 us | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
 
 ## 2025
 
