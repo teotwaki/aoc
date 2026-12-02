@@ -114,6 +114,7 @@ members = [
   "2025/12",
 
   "2026/01",
+  "2026/02",
 ]
 
 [workspace.dependencies]

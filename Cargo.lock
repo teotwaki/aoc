@@ -203,6 +203,7 @@ dependencies = [
  "y2025-d8",
  "y2025-d9",
  "y2026-d1",
+ "y2026-d2",
 ]
 
 [[package]]
@@ -1886,6 +1887,16 @@ name = "y2026-d1"
 version = "0.1.0"
 dependencies = [
  "common",
+ "rustc-hash",
+]
+
+[[package]]
+name = "y2026-d2"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "parameterized",
+ "rustc-hash",
 ]
 
 [[package]]

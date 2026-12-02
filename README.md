@@ -10,9 +10,10 @@ the average performance during that run.
 
 ## 2026
 
-| Day | Title      | Step 1  | Step 2  | Links                                                                            |
-|-----|------------|---------|---------|----------------------------------------------------------------------------------|
-| 1   | Dusty Shed | 60.1 us | 60.1 us | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
+| Day | Title                | Step 1  | Step 2  | Links                                                                            |
+|-----|----------------------|---------|---------|----------------------------------------------------------------------------------|
+| 1   | Dusty Shed           | 43.7 us | 43.7 us | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
+| 1   | Fulminating Farmland | 22.7 us | 38.4 us | [problem](https://adventofcode.com/2026/day/2) / [solution](2026/02/src/lib.rs)  |
 
 ## 2025
 
