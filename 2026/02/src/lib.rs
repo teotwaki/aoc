@@ -31,18 +31,22 @@ fn distance(mut from: u8, mut to: u8) -> usize {
     (1 + (to - from)) as usize
 }
 
-pub fn step1(s: &str) -> Answer {
-    let program = parse(s);
-
+fn calculate_total_distance(program: &[u8]) -> u16 {
     let mut total_distance = 0;
     let mut current = 0;
 
-    for next in program {
+    for &next in program {
         total_distance += distance(current, next) as u16;
         current = next;
     }
 
-    total_distance.into()
+    total_distance
+}
+
+pub fn step1(s: &str) -> Answer {
+    let program = parse(s);
+
+    calculate_total_distance(&program).into()
 }
 
 #[cfg(not(feature = "ordered"))]
@@ -84,9 +88,9 @@ pub fn step2(s: &str) -> Answer {
 
 #[cfg(feature = "ordered")]
 pub fn step2(s: &str) -> Answer {
-    let mut waypoints = parse(s);
+    let mut program = parse(s);
 
-    waypoints.sort_by(|a, b| {
+    program.sort_by(|a, b| {
         if a == b {
             Ordering::Equal
         } else if a == &0 {
@@ -98,15 +102,7 @@ pub fn step2(s: &str) -> Answer {
         }
     });
 
-    let mut total_distance = 0;
-    let mut current: u8 = 0;
-
-    for wp in waypoints {
-        total_distance += distance(current, wp);
-        current = wp;
-    }
-
-    total_distance.into()
+    calculate_total_distance(&program).into()
 }
 
 #[cfg(test)]
