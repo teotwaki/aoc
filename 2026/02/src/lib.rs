@@ -1,4 +1,9 @@
 use common::Answer;
+
+#[cfg(feature = "ordered")]
+use std::cmp::Ordering;
+
+#[cfg(not(feature = "ordered"))]
 use rustc_hash::FxHashMap as HashMap;
 
 fn parse(s: &str) -> Vec<u8> {
@@ -40,12 +45,14 @@ pub fn step1(s: &str) -> Answer {
     total_distance.into()
 }
 
+#[cfg(not(feature = "ordered"))]
 fn find_furthest(from: u8, keys: Vec<u8>) -> Option<(u8, usize)> {
     keys.iter()
         .map(|k| (*k, distance(from, *k)))
         .max_by_key(|n| n.1)
 }
 
+#[cfg(not(feature = "ordered"))]
 pub fn step2(s: &str) -> Answer {
     let mut hash: HashMap<u8, usize> = HashMap::default();
     parse(s)
@@ -70,6 +77,33 @@ pub fn step2(s: &str) -> Answer {
                 *count -= 1;
             }
         }
+    }
+
+    total_distance.into()
+}
+
+#[cfg(feature = "ordered")]
+pub fn step2(s: &str) -> Answer {
+    let mut waypoints = parse(s);
+
+    waypoints.sort_by(|a, b| {
+        if a == b {
+            Ordering::Equal
+        } else if a == &0 {
+            Ordering::Less
+        } else if b == &0 {
+            Ordering::Greater
+        } else {
+            b.cmp(a)
+        }
+    });
+
+    let mut total_distance = 0;
+    let mut current: u8 = 0;
+
+    for wp in waypoints {
+        total_distance += distance(current, wp);
+        current = wp;
     }
 
     total_distance.into()
