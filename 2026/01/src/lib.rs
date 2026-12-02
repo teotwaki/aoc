@@ -1,14 +1,14 @@
 use common::Answer;
-use std::{cmp::Ordering, collections::HashMap};
+use rustc_hash::FxHashMap as HashMap;
+use std::cmp::Ordering;
 
 type IntType = u32;
 type F = fn(&(IntType, usize), &(IntType, usize)) -> Ordering;
 
 fn parse(s: &str) -> Vec<(IntType, usize)> {
-    let mut hash: HashMap<IntType, usize> = HashMap::new();
+    let mut hash: HashMap<IntType, usize> = HashMap::default();
 
-    s
-        .lines()
+    s.lines()
         .map(|l| l.parse::<IntType>().unwrap())
         .for_each(|i| *hash.entry(i).or_default() += 1);
 
