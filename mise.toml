@@ -3,4 +3,4 @@ setup = "prek install && prek install-hooks"
 
 [tools]
 prek = "latest"
-rust = { version = "1.100.0", components = "rust-analyzer,rustfmt,clippy" }
+rust = { version = "1.100.1", components = "rust-analyzer,rustfmt,clippy" }
