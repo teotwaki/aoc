@@ -10,10 +10,11 @@ the average performance during that run.
 
 ## 2026
 
-| Day | Title                | Step 1  | Step 2  | Links                                                                            |
-|-----|----------------------|---------|---------|----------------------------------------------------------------------------------|
-| 1   | Dusty Shed           | 43.7 us | 43.7 us | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
-| 2   | Fulminating Farmland | 22.7 us | 26.4 us | [problem](https://adventofcode.com/2026/day/2) / [solution](2026/02/src/lib.rs)  |
+| Day | Title                | Step 1   | Step 2    | Links                                                                            |
+|-----|----------------------|----------|-----------|----------------------------------------------------------------------------------|
+| 1   | Dusty Shed           | 43.7 us  | 43.7 us   | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
+| 2   | Fulminating Farmland | 22.7 us  | 26.4 us   | [problem](https://adventofcode.com/2026/day/2) / [solution](2026/02/src/lib.rs)  |
+| 3   | Foggy Forest         | 2.493 ms | 13.235 ms | [problem](https://adventofcode.com/2026/day/3) / [solution](2026/03/src/lib.rs)  |
 
 **Note**: There are two solutions for day 2. The initial one I came up with is the "slow" one (38.4
 us). Astral hinted at a second solution. To enable the second solution, run with `-F ordered`. The
