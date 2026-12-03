@@ -1,10 +1,10 @@
 use common::Answer;
 use nom::{
-    IResult, Parser,
     bytes::complete::tag,
     character::complete::{digit1, newline},
     combinator::map,
     multi::separated_list1,
+    IResult, Parser,
 };
 use rustc_hash::FxHashMap;
 
@@ -111,7 +111,7 @@ impl Map {
     }
 
     fn min_max_y(&self) -> (i32, i32) {
-        let keys = self.columns.iter().flat_map(|(_, c)| c.keys());
+        let keys = self.columns.values().flat_map(|c| c.keys());
         let min = keys.clone().min().expect("Couldn't find minimum y value");
         let max = keys.max().expect("Couldn't find maximum y value");
 

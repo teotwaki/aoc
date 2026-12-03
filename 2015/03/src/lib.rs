@@ -33,11 +33,7 @@ pub fn step2(s: &str) -> Answer {
 
     let mut chars = s.chars();
 
-    loop {
-        let Some(c) = chars.next() else {
-            break;
-        };
-
+    while let Some(c) = chars.next() {
         move_house(c, &mut santa);
         grid.mark(santa);
 

@@ -31,8 +31,7 @@ fn calculate_squares(grid: &Grid, filter: fn(Coords, Coords) -> bool) -> usize {
                 .filter(|(p0, p1)| grid.contains(p0) && grid.contains(p1))
                 .count()
         })
-        .sum::<usize>()
-        .into()
+        .sum()
 }
 
 pub fn step1(s: &str) -> Answer {
