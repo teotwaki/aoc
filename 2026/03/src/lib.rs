@@ -5,15 +5,17 @@ type Grid = BooleanGrid<IntType>;
 type Coords = Coordinates<IntType>;
 
 fn parse(s: &str) -> Grid {
-    let mut map = Grid::new();
+    let mut grid = Grid::new();
+
     s.lines().enumerate().for_each(|(y, l)| {
         l.chars().enumerate().for_each(|(x, c)| {
             if c == '#' {
-                map.mark((x, y).into())
+                grid.mark((x, y).into())
             }
         })
     });
-    map
+
+    grid
 }
 
 fn calculate_squares(grid: &Grid, filter: fn(Coords, Coords) -> bool) -> usize {
