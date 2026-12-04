@@ -205,6 +205,7 @@ dependencies = [
  "y2026-d1",
  "y2026-d2",
  "y2026-d3",
+ "y2026-d4",
 ]
 
 [[package]]
@@ -1906,6 +1907,15 @@ version = "0.1.0"
 dependencies = [
  "common",
  "parameterized",
+]
+
+[[package]]
+name = "y2026-d4"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "parameterized",
+ "rustc-hash",
 ]
 
 [[package]]
