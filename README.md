@@ -13,14 +13,16 @@ the average performance during that run.
 | Day | Title                | Step 1   | Step 2    | Links                                                                            |
 |-----|----------------------|----------|-----------|----------------------------------------------------------------------------------|
 | 1   | Dusty Shed           | 43.7 us  | 43.7 us   | [problem](https://adventofcode.com/2026/day/1) / [solution](2026/01/src/lib.rs)  |
-| 2   | Fulminating Farmland | 22.7 us  | 26.4 us   | [problem](https://adventofcode.com/2026/day/2) / [solution](2026/02/src/lib.rs)  |
+| 2   | Fulminating Farmland | 12.4 us  | 11.6 us   | [problem](https://adventofcode.com/2026/day/2) / [solution](2026/02/src/lib.rs)  |
 | 3   | Foggy Forest         | 2.493 ms | 13.235 ms | [problem](https://adventofcode.com/2026/day/3) / [solution](2026/03/src/lib.rs)  |
 | 4   | Perilous Pier        | 145.3 us | 1.281 ms  | [problem](https://adventofcode.com/2026/day/4) / [solution](2026/04/src/lib.rs)  |
 | 5   | Rhythmic Factory     | 92.9 us  | 2.077 ms  | [problem](https://adventofcode.com/2026/day/5) / [solution](2026/05/src/lib.rs)  |
 
-**Note**: There are two solutions for day 2. The initial one I came up with is the "slow" one (38.4
-us). Astral hinted at a second solution. To enable the second solution, run with `-F ordered`. The
-recorded time is the fast solution.
+**Note**: There are three solutions for day 2. The initial one I came up with is the "slow" one
+(32.1 us). Astral hinted at a second solution, which used input modification to speed things up
+(15.0 us). To enable the second solution, run with `-F ordered`. I eventually discovered yet another
+technique, the `becuz-maths`. This one clocks in at 11.6 us, making it one of the rare AoC days
+where step 2 is faster than step 1!
 
 ## 2025
 

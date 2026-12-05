@@ -1,10 +1,6 @@
 use common::Answer;
-
-#[cfg(feature = "ordered")]
-use std::cmp::Ordering;
-
-#[cfg(not(feature = "ordered"))]
 use rustc_hash::FxHashMap as HashMap;
+use std::cmp::Ordering;
 
 fn parse(s: &str) -> Vec<u8> {
     s.trim()
@@ -49,15 +45,24 @@ pub fn step1(s: &str) -> Answer {
     calculate_total_distance(&program).into()
 }
 
-#[cfg(not(feature = "ordered"))]
+pub fn step2(s: &str) -> Answer {
+    if cfg!(feature = "ordered") {
+        step2_ordered(s)
+    } else if cfg!(feature = "becuz-maths") {
+        step2_becuz_maths(s)
+    } else {
+        step2_default(s)
+    }
+}
+
+#[cfg(not(all(feature = "ordered", feature = "becuz-maths")))]
 fn find_furthest(from: u8, keys: Vec<u8>) -> Option<(u8, usize)> {
     keys.iter()
         .map(|k| (*k, distance(from, *k)))
         .max_by_key(|n| n.1)
 }
 
-#[cfg(not(feature = "ordered"))]
-pub fn step2(s: &str) -> Answer {
+pub fn step2_default(s: &str) -> Answer {
     let mut hash: HashMap<u8, usize> = HashMap::default();
     parse(s)
         .into_iter()
@@ -86,8 +91,7 @@ pub fn step2(s: &str) -> Answer {
     total_distance.into()
 }
 
-#[cfg(feature = "ordered")]
-pub fn step2(s: &str) -> Answer {
+pub fn step2_ordered(s: &str) -> Answer {
     let mut program = parse(s);
 
     program.sort_by(|a, b| {
@@ -103,6 +107,10 @@ pub fn step2(s: &str) -> Answer {
     });
 
     calculate_total_distance(&program).into()
+}
+
+pub fn step2_becuz_maths(s: &str) -> Answer {
+    (s.len() * 6 - 5).into()
 }
 
 #[cfg(test)]
