@@ -207,6 +207,7 @@ dependencies = [
  "y2026-d3",
  "y2026-d4",
  "y2026-d5",
+ "y2026-d6",
 ]
 
 [[package]]
@@ -1926,6 +1927,14 @@ dependencies = [
  "common",
  "itertools 0.15.0",
  "parameterized",
+ "rustc-hash",
+]
+
+[[package]]
+name = "y2026-d6"
+version = "0.1.0"
+dependencies = [
+ "common",
  "rustc-hash",
 ]
 
