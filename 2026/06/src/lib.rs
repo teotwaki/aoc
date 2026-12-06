@@ -148,13 +148,13 @@ fn is_top_right(corner: IntType, graph: &Graph, known_coords: &[(IntType, Coords
 
 fn calculate_offset(
     graph: &Graph,
-    tl: IntType,
-    tr: IntType,
+    top_left_corner: IntType,
+    top_right_corner: IntType,
     square_size: IntType,
     id: IntType,
 ) -> Coords {
-    let top_left_dist = graph.bfs_distance(tl, id).unwrap();
-    let top_right_dist = graph.bfs_distance(tr, id).unwrap();
+    let top_left_dist = graph.bfs_distance(top_left_corner, id).unwrap();
+    let top_right_dist = graph.bfs_distance(top_right_corner, id).unwrap();
 
     let x = (top_left_dist - top_right_dist + square_size) / 2;
 
@@ -179,7 +179,7 @@ pub fn step2(s: &str) -> Answer {
 
     let top_right_corner = *corners
         .iter()
-        .find(|c| is_top_right(**c, &graph, &known_coords))
+        .find(|&&id| is_top_right(id, &graph, &known_coords))
         .unwrap();
 
     let offset = calculate_offset(&graph, top_left_corner, top_right_corner, square_size, 1);
