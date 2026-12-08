@@ -1945,7 +1945,6 @@ name = "y2026-d7"
 version = "0.1.0"
 dependencies = [
  "common",
- "parameterized",
  "rustc-hash",
 ]
 

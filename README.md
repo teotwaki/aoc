@@ -18,13 +18,19 @@ the average performance during that run.
 | 4   | Perilous Pier        | 145.3 us | 1.281 ms  | [problem](https://adventofcode.com/2026/day/4) / [solution](2026/04/src/lib.rs)  |
 | 5   | Rhythmic Factory     | 92.9 us  | 2.077 ms  | [problem](https://adventofcode.com/2026/day/5) / [solution](2026/05/src/lib.rs)  |
 | 6   | Obscured Airfield    | 358.6 us | 911.6 us  | [problem](https://adventofcode.com/2026/day/6) / [solution](2026/06/src/lib.rs)  |
+| 7   | Lava Flows           | 2.084 ms | n/a       | [problem](https://adventofcode.com/2026/day/7) / [solution](2026/07/src/lib.rs)  |
 | 8   | Word Pass            | 28.2 us  | 23.6 us   | [problem](https://adventofcode.com/2026/day/8) / [solution](2026/08/src/lib.rs)  |
 
-**Note**: There are three solutions for day 2. The initial one I came up with is the "slow" one
-(32.1 us). Astral hinted at a second solution, which used input modification to speed things up
-(15.0 us). To enable the second solution, run with `-F ordered`. I eventually discovered yet another
-technique, the `becuz-maths`. This one clocks in at 11.6 us, making it one of the rare AoC days
-where step 2 is faster than step 1!
+**Note on day 2**: There are three solutions for day 2. The initial one I came up with is the
+"slow" one (32.1 us). Astral hinted at a second solution, which used input modification to speed
+things up (15.0 us). To enable the second solution, run with `-F ordered`. I eventually discovered
+yet another technique, the `becuz-maths`. This one clocks in at 11.6 us, making it one of the rare
+AoC days where step 2 is faster than step 1!
+
+**Note on day 7**: I did not complete part 2. I refuse to use z3/some kind of linear equation
+solver instead of actually implementing the solution.
+
+**Note on day 8:** Another day where step 2 is faster than step 1. Who'd have thunk.
 
 ## 2025
 
