@@ -18,6 +18,7 @@ the average performance during that run.
 | 4   | Perilous Pier        | 145.3 us | 1.281 ms  | [problem](https://adventofcode.com/2026/day/4) / [solution](2026/04/src/lib.rs)  |
 | 5   | Rhythmic Factory     | 92.9 us  | 2.077 ms  | [problem](https://adventofcode.com/2026/day/5) / [solution](2026/05/src/lib.rs)  |
 | 6   | Obscured Airfield    | 358.6 us | 911.6 us  | [problem](https://adventofcode.com/2026/day/6) / [solution](2026/06/src/lib.rs)  |
+| 8   | Word Pass            | 28.2 us  | 23.6 us   | [problem](https://adventofcode.com/2026/day/8) / [solution](2026/08/src/lib.rs)  |
 
 **Note**: There are three solutions for day 2. The initial one I came up with is the "slow" one
 (32.1 us). Astral hinted at a second solution, which used input modification to speed things up
