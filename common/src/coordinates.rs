@@ -278,10 +278,9 @@ where
     type Error = TryFromStrError<<T as std::str::FromStr>::Err>;
 
     fn try_from(value: &str) -> Result<Self, Self::Error> {
-        let mut parts = value.split(',');
-
-        let x = parts.next().ok_or(TryFromStrError::NotEnoughElements)?;
-        let y = parts.next().ok_or(TryFromStrError::NotEnoughElements)?;
+        let (x, y) = value
+            .split_once(',')
+            .ok_or(TryFromStrError::NotEnoughElements)?;
 
         let x = T::from_str(x)?;
         let y = T::from_str(y)?;
